@@ -1,0 +1,5 @@
+.DS_Store
+.interference*.stl
+__pycache__/
+*.pyc
+.ruff_cache/
