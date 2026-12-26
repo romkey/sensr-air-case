@@ -538,9 +538,11 @@ if (part == "assembly") {
     union() { panel_solid(); shell_main(); shell_accent(); }
     mock_boards();
   }
+  // The panel rests on the shell's rim. Back the shell off by a hair, or older
+  // OpenSCAD versions report that contact as a zero-thickness collision.
   intersection() {
     panel_solid();
-    union() { shell_main(); shell_accent(); }
+    translate([0, 0, -eps]) union() { shell_main(); shell_accent(); }
   }
 } else {
   assert(false, str("unknown part: ", part));
