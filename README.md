@@ -82,8 +82,8 @@ tub-shaped shell slips over the back and is held by four screws.
 - **Landscape.** The CPU sits to the right of the air board, turned so that
   USB-C comes out of the bottom and the cable hangs straight down. The reset and
   boot buttons are reached through two of the top vents. A baffle on the panel
-  separates the boards; the Qwiic cable passes behind it. The fins stand over
-  the air board, leaving the vents above the CPU clear.
+  separates the boards, with a notch near the top for the Qwiic cable. The fins
+  stand over the air board, leaving the vents above the CPU clear.
 
 ## Printing
 
@@ -141,7 +141,10 @@ The screws cut their own thread in 1.7 mm holes.
    the front of the panel. Make sure the BMV080 lies flat and its lens is
    under the funnel. In the landscape wall case the air board goes on the left
    and the CPU board on the right, with USB-C at the bottom.
-2. Connect the Qwiic cables. Route them behind the boards.
+2. Connect the Qwiic cables. Route them behind the boards. In the landscape wall
+   case, run the cable from the air board's right-hand socket up between the
+   board and the baffle, and lay it in the notch to reach the CPU board. The
+   light board connects to the air board's left-hand socket.
 3. Slide the shell over the back and fasten it with the four countersunk
    screws.
 

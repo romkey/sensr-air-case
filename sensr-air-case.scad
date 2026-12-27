@@ -163,10 +163,14 @@ keyhole_spacing = landscape ? 80 : 40;
 keyhole_drop = 20;
 
 // Landscape only: a baffle on the panel, between the boards, keeps the CPU's
-// warm air away from the gas sensors. Cables pass behind it.
+// warm air away from the gas sensors. A notch level with the top of the CPU
+// board, open at the back, lets the Qwiic cable through.
 baffle_t = 1.6;
 baffle_d = 14;
 baffle_x = cpu_board[0] - 2 - baffle_t;
+cable_notch_w = 8;
+cable_notch_y = cpu_board[1] + cpu_board[2] + 0.5;
+cable_notch_floor = 2;  // height of baffle left at the panel
 
 // ---------------------------------------------------------------- 2D helpers
 module rrect(w, h, r) {
@@ -277,6 +281,14 @@ module panel_lip() {
   }
 }
 
+module baffle() {
+  translate([wall + baffle_x, wall, shell_d - baffle_d]) difference() {
+    translate([0, 1, 0]) cube([baffle_t, in_h - 2, baffle_d + eps]);
+    translate([-1, cable_notch_y, -1])
+      cube([baffle_t + 2, cable_notch_w, baffle_d - cable_notch_floor + 1]);
+  }
+}
+
 module panel_solid() {
   difference() {
     union() {
@@ -287,8 +299,7 @@ module panel_solid() {
         translate([p[0], p[1], shell_d - b[4]]) cylinder(h = b[4] + eps, d = standoff_d);
       for (p = post_xy) translate([wall + p[0], wall + p[1], back_t + 0.2])
         cylinder(h = in_d - 0.2 + eps, d = post_d);
-      if (landscape) translate([wall + baffle_x, wall + 1, shell_d - baffle_d])
-        cube([baffle_t, in_h - 2, baffle_d + eps]);
+      if (landscape) baffle();
     }
     translate([0, 0, shell_d - eps]) linear_extrude(panel_t + 2 * eps) panel_slots2d();
     for (e = eyes) eye_void(e);
@@ -460,7 +471,21 @@ module mock_board(b, parts) {
   }
 }
 
+// Landscape only: the Qwiic cable from the air board's right-hand socket up and
+// over to the CPU board's socket. 4 mm across, thicker than the real cable.
+module mock_cable() {
+  air_y = air_board[1] + air_board[3] - 21;
+  cpu_x = cpu_board[0] + cpu_board[3] - 30.8;
+  cross_y = cable_notch_y + cable_notch_w / 2;
+  // cavity x and y, and depth below the panel
+  path = [[50, air_y, 5], [60.5, air_y, 5], [60.5, cross_y, 5],
+          [cpu_x, cross_y, 6], [cpu_x, cpu_board[1] + cpu_board[2] - 1, 6.5]];
+  color("#333333") for (i = [0 : len(path) - 2]) hull() for (q = [path[i], path[i + 1]])
+    translate([wall + q[0], wall + q[1], shell_d - q[2]]) sphere(d = 4);
+}
+
 module mock_boards() {
+  if (landscape) mock_cable();
   mock_board(air_board, [
     [27.75, 6.1, 4.4, 3, 3, "#222222"],      // BMV080
     [18, 7.1, 16, 3, 0.4, "#222222"],        // BMV080 flex
